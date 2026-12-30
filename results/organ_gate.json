@@ -1,0 +1,441 @@
+{
+ "classes": [
+  "aorta",
+  "gallbladder",
+  "kidney",
+  "liver",
+  "ovary",
+  "pancreas",
+  "pelvis",
+  "spleen",
+  "outside"
+ ],
+ "liver_cut": 0.4137,
+ "rule": "Liver if the liver score is at least liver_cut. Otherwise the top group, or unsure",
+ "cut": "mean of the three models' own cut-offs. Each keeps 99.5% of other-organ images in a 15% slice of its training sources below it",
+ "never_trained_on": {
+  "second radiologist, Bangladesh, 963 images, text removed": {
+   "3.2.0 and earlier": {
+    "right_organ": 0.85,
+    "right_organ_with_ovary_and_pelvis_as_one": 0.904,
+    "recall": {
+     "aorta": 1.0,
+     "gallbladder": 0.787,
+     "kidney": 0.954,
+     "liver": 0.846,
+     "ovary": 0.759,
+     "pancreas": 0.789,
+     "pelvis": 0.859,
+     "spleen": 0.831
+    },
+    "liver_accepted": 0.769,
+    "other_organ_let_through": 0.007
+   },
+   "now": {
+    "right_organ": 0.858,
+    "right_organ_with_ovary_and_pelvis_as_one": 0.924,
+    "recall": {
+     "aorta": 1.0,
+     "gallbladder": 0.815,
+     "kidney": 0.971,
+     "liver": 0.889,
+     "ovary": 0.679,
+     "pancreas": 0.867,
+     "pelvis": 0.87,
+     "spleen": 0.795
+    },
+    "liver_accepted": 0.863,
+    "other_organ_let_through": 0.014
+   }
+  },
+  "South Korea, 500 liver images, liver accepted": {
+   "3.2.0 and earlier": 0.74,
+   "now": 0.902
+  },
+  "China, LUS-7Seg, 500 images of other people, liver accepted": {
+   "3.2.0 and earlier": 0.994,
+   "now": 0.994
+  }
+ },
+ "confusion_rows_true_second_radiologist": [
+  [
+   4,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  [
+   1,
+   88,
+   3,
+   12,
+   0,
+   0,
+   3,
+   1,
+   0
+  ],
+  [
+   0,
+   1,
+   232,
+   2,
+   1,
+   0,
+   1,
+   2,
+   0
+  ],
+  [
+   0,
+   1,
+   2,
+   104,
+   1,
+   3,
+   0,
+   5,
+   1
+  ],
+  [
+   0,
+   0,
+   0,
+   0,
+   93,
+   0,
+   43,
+   0,
+   1
+  ],
+  [
+   4,
+   0,
+   2,
+   1,
+   4,
+   78,
+   0,
+   1,
+   0
+  ],
+  [
+   0,
+   0,
+   1,
+   0,
+   21,
+   2,
+   161,
+   0,
+   0
+  ],
+  [
+   0,
+   0,
+   15,
+   1,
+   0,
+   0,
+   1,
+   66,
+   0
+  ]
+ ],
+ "left_out": {
+  "livers accepted, source left out of training": {
+   "Poland (Byra)": {
+    "3.2.0 and earlier": 0.441,
+    "now": 0.714,
+    "now, each seed alone": [
+     0.727,
+     0.705,
+     0.591
+    ]
+   },
+   "China (FOCUS-7D)": {
+    "3.2.0 and earlier": 0.867,
+    "now": 0.936,
+    "now, each seed alone": [
+     0.948,
+     0.942,
+     0.913
+    ]
+   },
+   "China (Zenodo 7272660)": {
+    "3.2.0 and earlier": 0.976,
+    "now": 0.974,
+    "now, each seed alone": [
+     0.974,
+     0.956,
+     0.976
+    ]
+   },
+   "USA (TCIA)": {
+    "3.2.0 and earlier": 0.912,
+    "now": 0.515,
+    "now, each seed alone": [
+     0.669,
+     0.267,
+     0.553
+    ]
+   },
+   "China (US-Liver)": {
+    "3.2.0 and earlier": 0.927,
+    "now": 0.97,
+    "now, each seed alone": [
+     0.935,
+     0.961,
+     0.983
+    ]
+   },
+   "mean": {
+    "3.2.0 and earlier": 0.825,
+    "now": 0.822
+   }
+  },
+  "other organs let through, kind never seen in training": {
+   "heart": {
+    "3.2.0 and earlier": 0.847,
+    "now": 0.596,
+    "now, each seed alone": [
+     0.627,
+     0.561,
+     0.596
+    ]
+   },
+   "fetus": {
+    "3.2.0 and earlier": 0.613,
+    "now": 0.319,
+    "now, each seed alone": [
+     0.276,
+     0.369,
+     0.324
+    ]
+   },
+   "thyroid": {
+    "3.2.0 and earlier": 0.195,
+    "now": 0.007,
+    "now, each seed alone": [
+     0.013,
+     0.01,
+     0.018
+    ]
+   },
+   "breast": {
+    "3.2.0 and earlier": 0.016,
+    "now": 0.005,
+    "now, each seed alone": [
+     0.004,
+     0.005,
+     0.01
+    ]
+   },
+   "appendix": {
+    "3.2.0 and earlier": 0.035,
+    "now": 0.022,
+    "now, each seed alone": [
+     0.013,
+     0.022,
+     0.031
+    ]
+   },
+   "carotid": {
+    "3.2.0 and earlier": 0.0,
+    "now": 0.0,
+    "now, each seed alone": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "mean": {
+    "3.2.0 and earlier": 0.284,
+    "now": 0.158
+   }
+  },
+  "other organs let through, kind seen but collection left out": {
+   "heart, collection 1": {
+    "3.2.0 and earlier": 0.974,
+    "now": 0.088,
+    "now, each seed alone": [
+     0.085,
+     0.111,
+     0.107
+    ]
+   },
+   "heart, collection 2": {
+    "3.2.0 and earlier": 0.72,
+    "now": 0.075,
+    "now, each seed alone": [
+     0.086,
+     0.161,
+     0.054
+    ]
+   },
+   "fetal head, FOCUS-7D": {
+    "3.2.0 and earlier": 0.655,
+    "now": 0.052,
+    "now, each seed alone": [
+     0.033,
+     0.061,
+     0.033
+    ]
+   },
+   "fetus, Spain": {
+    "3.2.0 and earlier": 0.527,
+    "now": 0.224,
+    "now, each seed alone": [
+     0.206,
+     0.223,
+     0.244
+    ]
+   },
+   "kidney, collection 1": {
+    "3.2.0 and earlier": 0.595,
+    "now": 0.229,
+    "now, each seed alone": [
+     0.242,
+     0.168,
+     0.247
+    ]
+   },
+   "kidney, collection 2": {
+    "3.2.0 and earlier": 0.155,
+    "now": 0.031,
+    "now, each seed alone": [
+     0.027,
+     0.013,
+     0.066
+    ]
+   },
+   "breast, FOCUS-7D": {
+    "3.2.0 and earlier": 0.033,
+    "now": 0.005,
+    "now, each seed alone": [
+     0.015,
+     0.01,
+     0.003
+    ]
+   },
+   "breast, Brazil": {
+    "3.2.0 and earlier": 0.0,
+    "now": 0.0,
+    "now, each seed alone": [
+     0.0,
+     0.003,
+     0.0
+    ]
+   },
+   "mean": {
+    "3.2.0 and earlier": 0.457,
+    "now": 0.088
+   }
+  }
+ },
+ "kidney let through, both FOCUS-7D collections left out": {
+  "3.2.0 and earlier": 0.375,
+  "now": 0.691,
+  "now, each seed alone": [
+   0.599,
+   0.64,
+   0.762
+  ]
+ },
+ "tried in 3.9.0, not used": {
+  "what": "Frozen DINOv3-B and DINOv3-L with a linear head, alone or averaged with the ResNet-18 in use. One seed each, against three for ResNet-18. Same left-out sources and same cut-off rule. The two averages of DINOv3 without ResNet-18 were no better",
+  "rule": "Written before training: use it only if left-out livers accepted rise 5 points or more and other organs let through rise 1 point at most",
+  "liver accepted, mean of 5 left-out collections / kind never seen let through / other new collections let through": {
+   "ResNet-18 (used)": [
+    0.822,
+    0.158,
+    0.088
+   ],
+   "DINOv3-B": [
+    0.639,
+    0.099,
+    0.079
+   ],
+   "DINOv3-L": [
+    0.728,
+    0.134,
+    0.072
+   ],
+   "ResNet-18 + DINOv3-B": [
+    0.75,
+    0.128,
+    0.066
+   ],
+   "ResNet-18 + DINOv3-L": [
+    0.794,
+    0.143,
+    0.054
+   ]
+  },
+  "ResNet-18 with a looser cut-off, for information (0.98 instead of 0.995)": [
+   0.938,
+   0.253,
+   0.206
+  ]
+ },
+ "15% slice of the training sources, by group, each of the 3 models alone": {
+  "accuracy, 9 groups": [
+   0.966,
+   0.968,
+   0.968
+  ],
+  "liver recall, top group": [
+   0.977,
+   0.98,
+   0.984
+  ],
+  "note": "The project goal of 95% is met here, but these images come from the same collections as training. The slice also set the cut-off"
+ },
+ "tried in 3.12.0, not used": {
+  "what": "ResNet-18 as in use, three seeds, but each picture is cut to the scan area before resizing (C). CM also mixes low-frequency brightness patterns between images. Same left-out sources and cut-off rule",
+  "rule": "Written before training: use it only if left-out livers accepted rise 5 points or more and other organs let through, of both kinds, rise 1 point at most",
+  "liver accepted, mean of 5 left-out collections / kind never seen let through / other new collections let through": {
+   "ResNet-18 (used)": [
+    0.822,
+    0.158,
+    0.088
+   ],
+   "C": [
+    0.894,
+    0.184,
+    0.058
+   ],
+   "CM": [
+    0.894,
+    0.175,
+    0.046
+   ]
+  },
+  "heart let through when never seen": {
+   "ResNet-18 (used)": 0.596,
+   "C": 0.734,
+   "CM": 0.727
+  },
+  "US livers accepted when left out": {
+   "ResNet-18 (used)": 0.515,
+   "C": 0.857,
+   "CM": 0.857
+  },
+  "livers of the second radiologist accepted": {
+   "ResNet-18 (used)": 0.863,
+   "C": 0.795,
+   "CM": 0.803
+  },
+  "South Korean livers accepted": {
+   "ResNet-18 (used)": 0.902,
+   "C": 0.898,
+   "CM": 0.908
+  },
+  "why not": "Organs of a kind never seen get through 2.6 (C) and 1.7 (CM) points more often, above the 1 point allowed. The goal of 95% is still not met. CM with more heart images in training is the first thing to try next"
+ }
+}

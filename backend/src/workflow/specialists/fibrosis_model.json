@@ -1,0 +1,75 @@
+{
+ "fields": [
+  "age",
+  "male",
+  "albumin",
+  "diabetes",
+  "hcv_positive",
+  "ast",
+  "alt",
+  "platelets",
+  "alp",
+  "bmi",
+  "ggt"
+ ],
+ "median": {
+  "age": 50.0,
+  "male": 0.0,
+  "albumin": 4.1,
+  "diabetes": 0.0,
+  "hcv_positive": 0.0,
+  "ast": 2.9444,
+  "alt": 2.8904,
+  "platelets": 5.4806,
+  "alp": 4.3041,
+  "bmi": 3.3499,
+  "ggt": 3.0445
+ },
+ "min": {
+  "age": 18.0,
+  "male": 0.0,
+  "albumin": 3.1,
+  "diabetes": 0.0,
+  "hcv_positive": 0.0,
+  "ast": 2.3026,
+  "alt": 1.7918,
+  "platelets": 4.6728,
+  "alp": 3.4657,
+  "bmi": 2.8449,
+  "ggt": 1.7918
+ },
+ "max": {
+  "age": 80.0,
+  "male": 1.0,
+  "albumin": 4.9,
+  "diabetes": 1.0,
+  "hcv_positive": 1.0,
+  "ast": 4.5686,
+  "alt": 4.7707,
+  "platelets": 6.1557,
+  "alp": 5.1966,
+  "bmi": 4.0271,
+  "ggt": 5.7347
+ },
+ "intercept": -21.0843,
+ "weights": {
+  "age": 0.02464,
+  "male": 0.28897,
+  "albumin": -0.28792,
+  "diabetes": 0.79475,
+  "hcv_positive": 1.17843,
+  "ast": 1.25285,
+  "alt": -0.22789,
+  "platelets": -0.93253,
+  "alp": 0.17168,
+  "bmi": 4.79501,
+  "ggt": 0.67613
+ },
+ "low": 0.0278,
+ "high": 0.1192,
+ "share_at_9.7_kPa": {
+  "low": 0.019,
+  "intermediate": 0.078,
+  "high": 0.32
+ }
+}

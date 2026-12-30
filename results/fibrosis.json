@@ -1,0 +1,176 @@
+{
+ "verdict": "not used: does not carry over to a second scanner",
+ "auroc_with_95ci": {
+  "vit_small_patch16_dinov3 | within scanner 0 | F>=2": [
+   0.714,
+   0.678,
+   0.76
+  ],
+  "vit_small_patch16_dinov3 | within scanner 0 | F>=3": [
+   0.707,
+   0.676,
+   0.742
+  ],
+  "vit_small_patch16_dinov3 | within scanner 0 | F>=4": [
+   0.784,
+   0.734,
+   0.842
+  ],
+  "vit_small_patch16_dinov3 | within scanner 1 | F>=1": [
+   0.868,
+   0.804,
+   0.909
+  ],
+  "vit_small_patch16_dinov3 | within scanner 1 | F>=4": [
+   0.813,
+   0.72,
+   0.903
+  ],
+  "vit_small_patch16_dinov3 | train scanner 0, test scanner 1 | F4": [
+   0.493,
+   0.358,
+   0.585
+  ],
+  "vit_small_patch16_dinov3 | train scanner 1, test scanner 0 | F4": [
+   0.508,
+   0.453,
+   0.588
+  ],
+  "vit_base_patch16_dinov3 | within scanner 0 | F>=2": [
+   0.716,
+   0.685,
+   0.765
+  ],
+  "vit_base_patch16_dinov3 | within scanner 0 | F>=3": [
+   0.72,
+   0.677,
+   0.775
+  ],
+  "vit_base_patch16_dinov3 | within scanner 0 | F>=4": [
+   0.768,
+   0.712,
+   0.838
+  ],
+  "vit_base_patch16_dinov3 | within scanner 1 | F>=1": [
+   0.875,
+   0.804,
+   0.918
+  ],
+  "vit_base_patch16_dinov3 | within scanner 1 | F>=4": [
+   0.826,
+   0.742,
+   0.91
+  ],
+  "vit_base_patch16_dinov3 | train scanner 0, test scanner 1 | F4": [
+   0.455,
+   0.354,
+   0.565
+  ],
+  "vit_base_patch16_dinov3 | train scanner 1, test scanner 0 | F4": [
+   0.519,
+   0.476,
+   0.584
+  ],
+  "control: brightness only | within scanner 0 | F>=2": [
+   0.579,
+   0.511,
+   0.668
+  ],
+  "control: brightness only | within scanner 0 | F>=3": [
+   0.528,
+   0.495,
+   0.594
+  ],
+  "control: brightness only | within scanner 0 | F>=4": [
+   0.603,
+   0.548,
+   0.714
+  ],
+  "control: brightness only | within scanner 1 | F>=1": [
+   0.539,
+   0.427,
+   0.642
+  ],
+  "control: brightness only | within scanner 1 | F>=4": [
+   0.514,
+   0.404,
+   0.632
+  ],
+  "control: brightness only | train scanner 0, test scanner 1 | F4": [
+   0.524,
+   0.393,
+   0.699
+  ],
+  "control: brightness only | train scanner 1, test scanner 0 | F4": [
+   0.668,
+   0.621,
+   0.72
+  ]
+ },
+ "inside_the_liver_outline_3_4_0_F4_across_scanners": {
+  "note": "AUROC with 95% CI. Trained on one scanner, tested on the other, tissue inside the 3.4.0 outline only. 28 recipes: 7 feature sets, with and without matching brightness between scanners, with and without per-scanner scaling. Goal written before the run: 0.80 in both directions",
+  "scanner_0_to_1": {
+   "lowest": 0.31,
+   "highest": 0.59,
+   "best_recipe": [
+    0.59,
+    0.51,
+    0.67
+   ]
+  },
+  "scanner_1_to_0": {
+   "lowest": 0.39,
+   "highest": 0.51,
+   "best_recipe": [
+    0.51,
+    0.46,
+    0.58
+   ]
+  },
+  "inside_one_scanner": {
+   "scanner_0": "0.61 to 0.81",
+   "scanner_1": "0.54 to 0.82"
+  },
+  "control_brightness_only": {
+   "scanner_0_to_1": 0.48,
+   "scanner_1_to_0": 0.35
+  },
+  "outline_covers_under_3_percent_of_the_image": {
+   "scanner_0": "121 of 926",
+   "scanner_1": "148 of 610"
+  }
+ },
+ "whole_network_trained_F4_across_scanners": {
+  "note": "AUROC, average_of_seeds is one AUROC on the averaged answers of three seeds, with its 95% CI. ResNet-34 fine-tuned with random changes of look, tissue inside the 3.4.0 outline only. One recipe, written down before the run. Earlier recipes above had used the same test images. Goal: 0.80 in both directions. Not met",
+  "scanner_0_to_1": {
+   "seeds": [
+    0.409,
+    0.538,
+    0.492
+   ],
+   "average_of_seeds": [
+    0.479,
+    0.39,
+    0.569
+   ],
+   "images": 610,
+   "F4": 173,
+   "mean_of_seed_aurocs": 0.48
+  },
+  "scanner_1_to_0": {
+   "seeds": [
+    0.469,
+    0.456,
+    0.467
+   ],
+   "average_of_seeds": [
+    0.444,
+    0.39,
+    0.493
+   ],
+   "images": 926,
+   "F4": 134,
+   "mean_of_seed_aurocs": 0.464
+  }
+ }
+}

@@ -1,0 +1,450 @@
+{
+ "model": "RF-DETR-S, 8-bit weights",
+ "classes": [
+  "Benign",
+  "Malignant"
+ ],
+ "cutoff": 0.14723865687847137,
+ "input": "RGB, resized to 512x512 (bilinear), 0..1, ImageNet mean and std",
+ "cutoff_rule": "80% of 165 images from 55 people in Poland (Byra) stay clear, so that figure is set, not measured",
+ "train": "Zenodo 7272660 (735 images: 100 normal, 200 benign, 435 malignant) and one image from each of 600 healthy people in LUS-7Seg. Both CC BY 4.0",
+ "out_of_fold": {
+  "note": "five folds of Zenodo 7272660, at each recipe's own out-of-fold cut-off, not the cut-off above",
+  "used": {
+   "cutoff": 0.3041804790496827,
+   "auroc_any_lesion": [
+    0.945,
+    0.924,
+    0.968
+   ],
+   "flagged_with_lesion": [
+    0.937,
+    0.915,
+    0.958
+   ],
+   "clear_without_lesion": [
+    0.8,
+    0.718,
+    0.874
+   ],
+   "located": [
+    0.762,
+    0.728,
+    0.8
+   ],
+   "malignant_vs_benign_auroc": [
+    0.837,
+    0.797,
+    0.871
+   ]
+  },
+  "3.0.0, without the 600 healthy people": {
+   "cutoff": 0.23078352212905884,
+   "auroc_any_lesion": [
+    0.958,
+    0.934,
+    0.976
+   ],
+   "flagged_with_lesion": [
+    0.962,
+    0.945,
+    0.977
+   ],
+   "clear_without_lesion": [
+    0.8,
+    0.677,
+    0.871
+   ],
+   "located": [
+    0.78,
+    0.747,
+    0.814
+   ],
+   "malignant_vs_benign_auroc": [
+    0.838,
+    0.804,
+    0.87
+   ]
+  }
+ },
+ "other_hospitals": {
+  "note": "All values: estimate, 95% interval low, high. Korea and Poland picked the recipe, the seed and the cut-off, so they are optimistic. Iran and the USA did neither, but their results were visible when the choice was written down. Nobody checked the Poland and Iran people for lesions. China is from the same source as part of the training images. Iran has no patient numbers, so its intervals treat every image as a separate person and may be too narrow. The organ check was not applied. Position: 210 American images with measuring crosses, best box against the middle of the crosses.",
+  "images": {
+   "byra": 165,
+   "smc": 1200,
+   "behsof": 600,
+   "tcia": 468,
+   "lus": 483,
+   "korea_HCC": 620
+  },
+  "people": {
+   "poland": 55,
+   "usa": 93
+  },
+  "onnxruntime": "1.23.2",
+  "v3_1_0": {
+   "cutoff": 0.14723865687847137,
+   "poland_not_flagged": [
+    0.8,
+    0.703,
+    0.891
+   ],
+   "iran_not_flagged": [
+    0.772,
+    0.74,
+    0.805
+   ],
+   "korea_HCC_flagged": [
+    0.879,
+    0.842,
+    0.914
+   ],
+   "korea_hemangioma_flagged": [
+    0.786,
+    0.747,
+    0.822
+   ],
+   "usa_images_flagged": [
+    0.951,
+    0.926,
+    0.974
+   ],
+   "usa_people_flagged": [
+    0.989,
+    0.968,
+    1.0
+   ],
+   "china_healthy_not_flagged": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "auroc": {
+    "korea_vs_poland": 0.907,
+    "korea_vs_iran": 0.888,
+    "usa_vs_iran": 0.941,
+    "HCC_vs_hemangioma": [
+     0.757,
+     0.721,
+     0.794
+    ]
+   },
+   "position": {
+    "images": 210,
+    "people": 86,
+    "covered": [
+     0.514,
+     0.439,
+     0.598
+    ],
+    "chance": 0.293
+   }
+  },
+  "v3_0_0": {
+   "cutoff": 0.23078352212905884,
+   "poland_not_flagged": [
+    0.43,
+    0.321,
+    0.539
+   ],
+   "iran_not_flagged": [
+    0.575,
+    0.537,
+    0.615
+   ],
+   "korea_HCC_flagged": [
+    0.935,
+    0.901,
+    0.964
+   ],
+   "korea_hemangioma_flagged": [
+    0.916,
+    0.894,
+    0.937
+   ],
+   "usa_images_flagged": [
+    0.949,
+    0.919,
+    0.974
+   ],
+   "usa_people_flagged": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "china_healthy_not_flagged": [
+    0.464,
+    0.42,
+    0.511
+   ],
+   "auroc": {
+    "korea_vs_poland": 0.819,
+    "korea_vs_iran": 0.879,
+    "usa_vs_iran": 0.874,
+    "HCC_vs_hemangioma": [
+     0.766,
+     0.728,
+     0.803
+    ]
+   },
+   "position": {
+    "images": 210,
+    "people": 86,
+    "covered": [
+     0.567,
+     0.479,
+     0.648
+    ],
+    "chance": 0.335
+   }
+  },
+  "v3_0_0_with_the_3_1_0_cutoff_rule": {
+   "cutoff": 0.5891541838645935,
+   "poland_not_flagged": [
+    0.8,
+    0.709,
+    0.879
+   ],
+   "iran_not_flagged": [
+    0.893,
+    0.868,
+    0.918
+   ],
+   "korea_HCC_flagged": [
+    0.742,
+    0.688,
+    0.792
+   ],
+   "korea_hemangioma_flagged": [
+    0.578,
+    0.534,
+    0.623
+   ],
+   "usa_images_flagged": [
+    0.575,
+    0.511,
+    0.632
+   ],
+   "usa_people_flagged": [
+    0.849,
+    0.774,
+    0.914
+   ],
+   "china_healthy_not_flagged": [
+    0.853,
+    0.822,
+    0.882
+   ]
+  },
+  "organ_check_in_the_app": {
+   "note": "every fifth image of the USA and Poland sets, sent through the app",
+   "usa": {
+    "images": 94,
+    "accepted": 84
+   },
+   "poland": {
+    "images": 33,
+    "accepted": 14
+   }
+  }
+ },
+ "recipes": {
+  "note": "Three seeds each. A: Zenodo only (3.0.0). B: A and 600 healthy people (used, seed 0). C: B and 576 pasted lesions. D: C and 216 US-Liver images with boxes drawn by recipe A. A trained for 40 epochs, the others for 20",
+  "A": {
+   "dev_auroc_korea_vs_poland": [
+    0.828,
+    0.781,
+    0.861
+   ],
+   "test_auroc_usa_vs_iran": [
+    0.841,
+    0.835,
+    0.82
+   ],
+   "at_80pct_poland_not_flagged": {
+    "poland_not_flagged": [
+     0.8,
+     0.8,
+     0.8
+    ],
+    "iran_not_flagged": [
+     0.84,
+     0.86,
+     0.722
+    ],
+    "korea_HCC_flagged": [
+     0.781,
+     0.724,
+     0.805
+    ],
+    "korea_hemangioma_flagged": [
+     0.633,
+     0.533,
+     0.712
+    ],
+    "usa_images_flagged": [
+     0.59,
+     0.579,
+     0.746
+    ],
+    "usa_people_flagged": [
+     0.882,
+     0.903,
+     0.925
+    ],
+    "china_healthy_not_flagged": [
+     0.824,
+     0.857,
+     0.683
+    ]
+   }
+  },
+  "B": {
+   "dev_auroc_korea_vs_poland": [
+    0.902,
+    0.838,
+    0.842
+   ],
+   "test_auroc_usa_vs_iran": [
+    0.936,
+    0.907,
+    0.948
+   ],
+   "at_80pct_poland_not_flagged": {
+    "poland_not_flagged": [
+     0.8,
+     0.8,
+     0.8
+    ],
+    "iran_not_flagged": [
+     0.798,
+     0.853,
+     0.888
+    ],
+    "korea_HCC_flagged": [
+     0.853,
+     0.765,
+     0.794
+    ],
+    "korea_hemangioma_flagged": [
+     0.722,
+     0.634,
+     0.683
+    ],
+    "usa_images_flagged": [
+     0.934,
+     0.801,
+     0.887
+    ],
+    "usa_people_flagged": [
+     1.0,
+     0.946,
+     0.989
+    ],
+    "china_healthy_not_flagged": [
+     1.0,
+     1.0,
+     1.0
+    ]
+   }
+  },
+  "C": {
+   "dev_auroc_korea_vs_poland": [
+    0.691,
+    0.737,
+    0.768
+   ],
+   "test_auroc_usa_vs_iran": [
+    0.739,
+    0.67,
+    0.823
+   ],
+   "at_80pct_poland_not_flagged": {
+    "poland_not_flagged": [
+     0.8,
+     0.8,
+     0.8
+    ],
+    "iran_not_flagged": [
+     0.948,
+     0.915,
+     0.882
+    ],
+    "korea_HCC_flagged": [
+     0.592,
+     0.648,
+     0.695
+    ],
+    "korea_hemangioma_flagged": [
+     0.503,
+     0.578,
+     0.591
+    ],
+    "usa_images_flagged": [
+     0.355,
+     0.359,
+     0.577
+    ],
+    "usa_people_flagged": [
+     0.699,
+     0.699,
+     0.849
+    ],
+    "china_healthy_not_flagged": [
+     0.992,
+     0.99,
+     0.979
+    ]
+   }
+  },
+  "D": {
+   "dev_auroc_korea_vs_poland": [
+    0.742,
+    0.745,
+    0.704
+   ],
+   "test_auroc_usa_vs_iran": [
+    0.794,
+    0.804,
+    0.829
+   ],
+   "at_80pct_poland_not_flagged": {
+    "poland_not_flagged": [
+     0.8,
+     0.8,
+     0.8
+    ],
+    "iran_not_flagged": [
+     0.922,
+     0.927,
+     0.945
+    ],
+    "korea_HCC_flagged": [
+     0.708,
+     0.716,
+     0.64
+    ],
+    "korea_hemangioma_flagged": [
+     0.522,
+     0.519,
+     0.441
+    ],
+    "usa_images_flagged": [
+     0.35,
+     0.427,
+     0.4
+    ],
+    "usa_people_flagged": [
+     0.667,
+     0.753,
+     0.731
+    ],
+    "china_healthy_not_flagged": [
+     0.996,
+     0.992,
+     0.996
+    ]
+   }
+  }
+ }
+}

@@ -1,0 +1,527 @@
+{
+ "goal": "Project goal: mask mAP at IoU 0.5 of 0.70 or more",
+ "verdict": "goal not met with the type counted (0.55); above it when only the outline counts (0.78)",
+ "data": "Zenodo 7272660: 635 outlined lesions and 100 normal images, 5 folds, look-alike images kept together, no patient numbers. All 95% intervals resample look-alike groups",
+ "rule": "Written before training: replace the lesion model only for a gain above 0.03 in mean of types; add the outline if median Dice is 0.80 or more on correctly boxed lesions",
+ "used: lesion model unchanged, U-Net ResNet-34 outline in each box": {
+  "outline": {
+   "mean_of_types": [
+    0.554,
+    0.511,
+    0.608
+   ],
+   "benign": [
+    0.354,
+    0.288,
+    0.441
+   ],
+   "malignant": [
+    0.754,
+    0.707,
+    0.799
+   ],
+   "ignoring_type": [
+    0.777,
+    0.738,
+    0.817
+   ]
+  },
+  "box": {
+   "mean_of_types": [
+    0.537,
+    0.496,
+    0.595
+   ],
+   "benign": [
+    0.336,
+    0.277,
+    0.424
+   ],
+   "malignant": [
+    0.738,
+    0.69,
+    0.788
+   ],
+   "ignoring_type": [
+    0.758,
+    0.714,
+    0.801
+   ],
+   "precision and recall at best F1 (goal 5 asks for 0.80 on seven types)": {
+    "mean_of_types": [
+     0.602,
+     0.542
+    ],
+    "ignoring_type": [
+     0.758,
+     0.717
+    ]
+   }
+  },
+  "outline_ignoring_type_lesion_images_only": 0.785,
+  "outline_mean_of_types_lesion_images_only": 0.564,
+  "correctly_boxed": {
+   "lesions": 607,
+   "median_dice": 0.895,
+   "mean_dice": 0.875,
+   "share_iou_at_least_half": 0.977
+  }
+ },
+ "not used: RF-DETR-Seg-S in place of the lesion model": {
+  "outline": {
+   "mean_of_types": [
+    0.57,
+    0.532,
+    0.624
+   ],
+   "benign": [
+    0.38,
+    0.32,
+    0.467
+   ],
+   "malignant": [
+    0.76,
+    0.718,
+    0.801
+   ],
+   "ignoring_type": [
+    0.763,
+    0.723,
+    0.8
+   ]
+  },
+  "box": {
+   "mean_of_types": [
+    0.564,
+    0.528,
+    0.614
+   ],
+   "benign": [
+    0.374,
+    0.311,
+    0.452
+   ],
+   "malignant": [
+    0.755,
+    0.712,
+    0.796
+   ],
+   "ignoring_type": [
+    0.761,
+    0.725,
+    0.8
+   ]
+  },
+  "outline_ignoring_type_lesion_images_only": 0.77,
+  "outline_mean_of_types_lesion_images_only": 0.58,
+  "correctly_boxed": {
+   "lesions": 601,
+   "median_dice": 0.894,
+   "mean_dice": 0.871,
+   "share_iou_at_least_half": 0.983
+  }
+ },
+ "usa_tcia_measuring_crosses": {
+  "note": "Through the app's code. No outlines exist here. Outline length along the line between two staff-placed crosses, divided by the distance between them. The crosses are visible to the model",
+  "images": 468,
+  "images_with_two_crosses": 107,
+  "lesion_boxed": 66,
+  "people": 53,
+  "outline_over_measured_median_and_quartiles": [
+   1.08,
+   0.95,
+   1.32
+  ],
+  "box_over_measured": [
+   1.21,
+   1.07,
+   1.5
+  ],
+  "outline_within_20_percent": 0.576,
+  "box_within_20_percent": 0.394
+ },
+ "used_at_the_app_cutoff": {
+  "lesions": 635,
+  "boxed_in_the_right_place": 530,
+  "median_dice": 0.903,
+  "and_right_type": 473,
+  "median_dice_right_type": 0.904
+ },
+ "tried in 3.9.0, not used": {
+  "rule": "Written before scoring: use it only for a gain above 0.03 in mean of types over 0.554, and only if one image stays under 5 seconds",
+  "type reader": "Frozen DINOv3-L on the box crop at 1.2x and 2x, linear head, blended half and half with the lesion model's type. Blend and strength were chosen on the other four folds",
+  "lesion model + type reader": {
+   "mean_of_types": [
+    0.584,
+    0.546,
+    0.636
+   ],
+   "benign": [
+    0.399,
+    0.332,
+    0.488
+   ],
+   "malignant": [
+    0.769,
+    0.726,
+    0.81
+   ],
+   "ignoring_type": [
+    0.753,
+    0.711,
+    0.794
+   ]
+  },
+  "boxes averaged with RF-DETR-Seg-S": {
+   "mean_of_types": [
+    0.576,
+    0.533,
+    0.628
+   ],
+   "benign": [
+    0.397,
+    0.333,
+    0.482
+   ],
+   "malignant": [
+    0.755,
+    0.716,
+    0.793
+   ],
+   "ignoring_type": [
+    0.753,
+    0.708,
+    0.791
+   ]
+  },
+  "both": {
+   "mean_of_types": [
+    0.588,
+    0.548,
+    0.64
+   ],
+   "benign": [
+    0.417,
+    0.353,
+    0.506
+   ],
+   "malignant": [
+    0.76,
+    0.721,
+    0.797
+   ],
+   "ignoring_type": [
+    0.745,
+    0.702,
+    0.783
+   ]
+  },
+  "type AUROC on 607 boxed lesions": {
+   "type reader": 0.821,
+   "lesion model": 0.838
+  },
+  "why not": "Goal 0.70 still not met. The reader needs at least two DINOv3-L passes for every box. The time was estimated from the fat model, not measured"
+ },
+ "tried in 3.12.0, not used": {
+  "what": "Three more detectors with outlines: RF-DETR-Seg-L (L), the same after learning from breast ultrasound, BUS-BRA (LB), and RF-DETR-Seg-M after BUS-BRA (MB). Then one fixed fusion with the lesion model in use: equal weights, IoU 0.6, outline of the most confident member",
+  "rule": "Written before training: use it only for a gain above 0.03 over 0.554 with one image under 5 seconds. Written before scoring other hospitals: at a cut-off that flags the same share of Polish images, neither South Korean HCC nor American images flagged may fall by more than 2 points",
+  "folds, mask mAP at IoU 0.5": {
+   "used": {
+    "mean_of_types": [
+     0.554,
+     0.511,
+     0.608
+    ],
+    "benign": [
+     0.354,
+     0.288,
+     0.441
+    ],
+    "malignant": [
+     0.754,
+     0.707,
+     0.799
+    ],
+    "ignoring_type": [
+     0.777,
+     0.738,
+     0.817
+    ]
+   },
+   "L": {
+    "outline": {
+     "mean_of_types": [
+      0.561,
+      0.521,
+      0.618
+     ],
+     "benign": [
+      0.361,
+      0.296,
+      0.446
+     ],
+     "malignant": [
+      0.76,
+      0.715,
+      0.806
+     ],
+     "ignoring_type": [
+      0.759,
+      0.717,
+      0.801
+     ]
+    },
+    "box": {
+     "mean_of_types": [
+      0.565,
+      0.524,
+      0.621
+     ],
+     "benign": [
+      0.366,
+      0.302,
+      0.451
+     ],
+     "malignant": [
+      0.764,
+      0.718,
+      0.807
+     ],
+     "ignoring_type": [
+      0.769,
+      0.725,
+      0.813
+     ]
+    }
+   },
+   "LB": {
+    "outline": {
+     "mean_of_types": [
+      0.567,
+      0.527,
+      0.615
+     ],
+     "benign": [
+      0.376,
+      0.311,
+      0.453
+     ],
+     "malignant": [
+      0.757,
+      0.714,
+      0.801
+     ],
+     "ignoring_type": [
+      0.755,
+      0.715,
+      0.797
+     ]
+    },
+    "box": {
+     "mean_of_types": [
+      0.565,
+      0.526,
+      0.614
+     ],
+     "benign": [
+      0.368,
+      0.302,
+      0.443
+     ],
+     "malignant": [
+      0.762,
+      0.718,
+      0.804
+     ],
+     "ignoring_type": [
+      0.758,
+      0.718,
+      0.8
+     ]
+    }
+   },
+   "MB": {
+    "outline": {
+     "mean_of_types": [
+      0.566,
+      0.53,
+      0.613
+     ],
+     "benign": [
+      0.377,
+      0.311,
+      0.45
+     ],
+     "malignant": [
+      0.756,
+      0.71,
+      0.797
+     ],
+     "ignoring_type": [
+      0.767,
+      0.728,
+      0.803
+     ]
+    },
+    "box": {
+     "mean_of_types": [
+      0.566,
+      0.528,
+      0.613
+     ],
+     "benign": [
+      0.38,
+      0.314,
+      0.453
+     ],
+     "malignant": [
+      0.752,
+      0.706,
+      0.794
+     ],
+     "ignoring_type": [
+      0.77,
+      0.731,
+      0.807
+     ]
+    }
+   },
+   "fusion of four": {
+    "mean_of_types": [
+     0.643,
+     0.602,
+     0.693
+    ],
+    "benign": [
+     0.478,
+     0.411,
+     0.562
+    ],
+    "malignant": [
+     0.807,
+     0.767,
+     0.841
+    ],
+    "ignoring_type": [
+     0.813,
+     0.778,
+     0.851
+    ]
+   }
+  },
+  "folds note": "The best of four is slightly optimistic",
+  "other hospitals, trained on every image": {
+   "cutoff": {
+    "used": 0.14723865687847137,
+    "four": 0.146659255027771
+   },
+   "used": {
+    "poland_flagged": [
+     0.079,
+     0.036,
+     0.133
+    ],
+    "korea_HCC_flagged": [
+     0.86,
+     0.821,
+     0.898
+    ],
+    "korea_hemangioma_flagged": [
+     0.776,
+     0.737,
+     0.813
+    ],
+    "usa_images_flagged": [
+     0.938,
+     0.908,
+     0.964
+    ],
+    "china_healthy_flagged": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "usa_people_flagged": [
+     0.989,
+     0.968,
+     1.0
+    ],
+    "usa_best_box_covers_crosses": [
+     0.529,
+     0.45,
+     0.617
+    ],
+    "auroc_korea_vs_poland": 0.943
+   },
+   "four": {
+    "poland_flagged": [
+     0.079,
+     0.036,
+     0.133
+    ],
+    "korea_HCC_flagged": [
+     0.808,
+     0.76,
+     0.853
+    ],
+    "korea_hemangioma_flagged": [
+     0.698,
+     0.656,
+     0.743
+    ],
+    "usa_images_flagged": [
+     0.771,
+     0.711,
+     0.827
+    ],
+    "china_healthy_flagged": [
+     0.01,
+     0.002,
+     0.021
+    ],
+    "usa_people_flagged": [
+     0.935,
+     0.882,
+     0.978
+    ],
+    "usa_best_box_covers_crosses": [
+     0.638,
+     0.553,
+     0.723
+    ],
+    "auroc_korea_vs_poland": 0.914,
+    "auroc_HCC_vs_hemangioma": 0.814
+   },
+   "change": {
+    "poland_flagged": [
+     0.0,
+     -0.055,
+     0.055
+    ],
+    "korea_HCC_flagged": [
+     -0.052,
+     -0.077,
+     -0.026
+    ],
+    "korea_hemangioma_flagged": [
+     -0.078,
+     -0.105,
+     -0.048
+    ],
+    "usa_images_flagged": [
+     -0.167,
+     -0.219,
+     -0.117
+    ],
+    "china_healthy_flagged": [
+     0.01,
+     0.002,
+     0.021
+    ]
+   }
+  },
+  "seconds added per image on a Mac laptop": 0.7,
+  "verdict": "Not used. In the folds the fusion reaches 0.643 (goal 0.70). In other hospitals it finds fewer lesions: HCC 86 to 81%, American images 94 to 77%. It places the best box better (53 to 64% cover the measuring crosses)",
+  "next thing to try": "Keep the flags of the model in use and let the three others only correct the position and type of its boxes. Not tried, because the plan was to stop after this round. The three models are in the release file tried-not-used-lesion-models.zip"
+ }
+}

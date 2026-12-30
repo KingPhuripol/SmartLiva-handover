@@ -1,0 +1,133 @@
+{
+ "what": "Liver outline in 3.4.0. Dice, 95% interval over people. Scored on the 16-bit ONNX file unless noted",
+ "China, LUS-7Seg, 483 people not in training, liver": {
+  "3_3_0": [
+   0.948,
+   0.945,
+   0.95
+  ],
+  "now": [
+   0.946,
+   0.944,
+   0.948
+  ]
+ },
+ "China, LUS-7Seg, same people, gallbladder": {
+  "3_3_0": [
+   0.899,
+   0.883,
+   0.915
+  ],
+  "now": [
+   0.887,
+   0.868,
+   0.903
+  ]
+ },
+ "by_view, now": {
+  "FPH": 0.933,
+  "GBH": 0.922,
+  "LHA": 0.956,
+  "LHP": 0.953,
+  "LHV": 0.927,
+  "RH": 0.968,
+  "SPH": 0.97
+ },
+ "Zenodo 7272660, another hospital, when it is left out of training": {
+  "3_3_0": 0.845,
+  "same recipe without Zenodo, one run": 0.86
+ },
+ "Poland, last 12 frames, looked at once": {
+  "3_3_0": [
+   0.438,
+   0.318,
+   0.56
+  ],
+  "now": [
+   0.798,
+   0.731,
+   0.858
+  ],
+  "change": [
+   0.36,
+   0.254,
+   0.472
+  ]
+ },
+ "Poland, first 12 frames, used to choose the recipe": {
+  "3_3_0": [
+   0.64,
+   0.489,
+   0.773
+  ],
+  "now": [
+   0.826,
+   0.774,
+   0.875
+  ],
+  "change": [
+   0.186,
+   0.079,
+   0.304
+  ]
+ },
+ "USA, 9 frames": {
+  "3_3_0": [
+   0.863,
+   0.787,
+   0.927
+  ],
+  "now": [
+   0.858,
+   0.808,
+   0.903
+  ],
+  "change": [
+   -0.005,
+   -0.035,
+   0.036
+  ]
+ },
+ "Poland, last 12 frames, recipe that never saw this scanner (3 seeds)": [
+  0.73,
+  0.713,
+  0.762
+ ],
+ "Poland, last 12 frames, shipped recipe (3 seeds)": [
+  0.785,
+  0.798,
+  0.762
+ ],
+ "reference": "Polish and USA outlines were drawn by eye by an AI assistant before any model output was seen, not by a doctor. They show the change between versions, not clinical accuracy. Three of the 12 USA frames drawn were left out because the edge could not be judged",
+ "self-labels": "Shipped recipe also learned from 31 other Polish patients, 84 USA patients, 232 US-Liver and 346 FOCUS-7D images without an outline, labelled by earlier models",
+ "liver position, mAP (goal 4)": {
+  "how": "One box per image, the rectangle around all liver pixels. Score: mean liver probability inside the outline. Reference: the rectangle around the drawn liver. mAP at IoU 0.5 and mean of 0.5 to 0.95, 101 points. 95% intervals resample people, or images for Zenodo",
+  "goal": "mAP at 0.5 of 0.90 or more",
+  "China, LUS-7Seg, 483 people not in training, 2062 images, 37 without liver": {
+   "map50": [
+    0.989,
+    0.979,
+    0.989
+   ],
+   "map50_95": 0.841
+  },
+  "Zenodo 7272660, another hospital, 732 images, model that never saw it, two seeds": [
+   {
+    "map50": [
+     0.919,
+     0.901,
+     0.943
+    ],
+    "map50_95": 0.596
+   },
+   {
+    "map50": [
+     0.953,
+     0.933,
+     0.966
+    ],
+    "map50_95": 0.627
+   }
+  ]
+ }
+}

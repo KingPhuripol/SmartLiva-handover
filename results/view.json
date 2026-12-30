@@ -1,0 +1,274 @@
+{
+ "what": "Which of the seven standard liver views an image shows (new in 3.7.0). ResNet-34, LUS-7Seg, split by person. Values with three numbers: estimate, 95% interval low, high, resampled by person.",
+ "rules_written_before_training": "Accuracy at least 80%, macro-F1 at least 0.80 and every view found at least 60% on the 483 test people. Seed 0 ships whatever the others score. The not-sure cut-off comes from the 242 validation people.",
+ "classes": [
+  "FPH",
+  "GBH",
+  "LHA",
+  "LHP",
+  "LHV",
+  "RH",
+  "SPH"
+ ],
+ "cutoff": 0.8374,
+ "people": {
+  "train": 1690,
+  "validation": 242,
+  "test": 483
+ },
+ "test_images": 2062,
+ "accuracy": [
+  0.917,
+  0.905,
+  0.93
+ ],
+ "macro_f1": [
+  0.909,
+  0.895,
+  0.924
+ ],
+ "found": {
+  "FPH": 0.91,
+  "GBH": 0.964,
+  "LHA": 0.93,
+  "LHP": 0.96,
+  "LHV": 0.933,
+  "RH": 0.889,
+  "SPH": 0.765
+ },
+ "right_when_named": {
+  "FPH": 0.934,
+  "GBH": 0.959,
+  "LHA": 0.95,
+  "LHP": 0.907,
+  "LHV": 0.9,
+  "RH": 0.874,
+  "SPH": 0.856
+ },
+ "not_sure": 0.167,
+ "accuracy_when_sure": [
+  0.964,
+  0.955,
+  0.973
+ ],
+ "accuracy_images_with_colour": [
+  0.972,
+  249
+ ],
+ "accuracy_images_without_colour": [
+  0.91,
+  1813
+ ],
+ "confusion_rows_true": [
+  [
+   254,
+   17,
+   0,
+   3,
+   1,
+   3,
+   1
+  ],
+  [
+   11,
+   488,
+   1,
+   3,
+   0,
+   3,
+   0
+  ],
+  [
+   0,
+   0,
+   227,
+   1,
+   16,
+   0,
+   0
+  ],
+  [
+   0,
+   1,
+   0,
+   264,
+   0,
+   8,
+   2
+  ],
+  [
+   0,
+   0,
+   11,
+   0,
+   153,
+   0,
+   0
+  ],
+  [
+   5,
+   1,
+   0,
+   18,
+   0,
+   362,
+   21
+  ],
+  [
+   2,
+   2,
+   0,
+   2,
+   0,
+   38,
+   143
+  ]
+ ],
+ "exported_file_on_the_test_people": {
+  "images": 2062,
+  "accuracy": 0.9171,
+  "not_sure": 0.167
+ },
+ "other_hospitals": {
+  "bangladesh gallbladder": {
+   "images": 138,
+   "not_sure": 0.674,
+   "named": {
+    "GBH": 39,
+    "RH": 4,
+    "LHP": 2
+   },
+   "expected": [
+    "GBH"
+   ],
+   "as_expected_all_images_ignoring_cutoff": 0.442,
+   "as_expected_when_sure": 0.867
+  },
+  "bangladesh hepatic veins": {
+   "images": 4,
+   "not_sure": 0.75,
+   "named": {
+    "SPH": 1
+   },
+   "expected": [
+    "SPH"
+   ],
+   "as_expected_all_images_ignoring_cutoff": 0.5,
+   "as_expected_when_sure": 1.0
+  },
+  "bangladesh portal vein": {
+   "images": 11,
+   "not_sure": 0.909,
+   "named": {
+    "RH": 1
+   },
+   "expected": [
+    "FPH",
+    "LHP"
+   ],
+   "as_expected_all_images_ignoring_cutoff": 0.273,
+   "as_expected_when_sure": 0.0
+  },
+  "poland": {
+   "images": 165,
+   "not_sure": 0.697,
+   "named": {
+    "RH": 50
+   }
+  },
+  "south korea": {
+   "images": 400,
+   "not_sure": 0.69,
+   "named": {
+    "RH": 60,
+    "LHP": 29,
+    "GBH": 21,
+    "FPH": 6,
+    "SPH": 5,
+    "LHV": 2,
+    "LHA": 1
+   }
+  },
+  "usa": {
+   "images": 468,
+   "not_sure": 0.744,
+   "named": {
+    "RH": 71,
+    "LHV": 22,
+    "GBH": 13,
+    "FPH": 10,
+    "SPH": 2,
+    "LHP": 1,
+    "LHA": 1
+   }
+  }
+ },
+ "accuracy_validation_people": {
+  "people": 242,
+  "images": 1051,
+  "accuracy": [
+   0.899,
+   0.879,
+   0.916
+  ],
+  "note": "Not trained on, and accuracy on them was not looked at before the model was fixed, but they set the not-sure cut-off. The 483 test people had been scored once before, in a trial on uncleaned images."
+ },
+ "callipers": "Not measured. Many RH images carry a dotted measuring line, which may help the model. accuracy_images_with_colour covers colour Doppler only.",
+ "seeds_1_and_2_not_used": [
+  {
+   "accuracy": [
+    0.915,
+    0.902,
+    0.927
+   ],
+   "macro_f1": [
+    0.906,
+    0.892,
+    0.92
+   ],
+   "found": {
+    "FPH": 0.918,
+    "GBH": 0.955,
+    "LHA": 0.934,
+    "LHP": 0.935,
+    "LHV": 0.902,
+    "RH": 0.914,
+    "SPH": 0.765
+   },
+   "not_sure": 0.091,
+   "accuracy_when_sure": [
+    0.949,
+    0.94,
+    0.959
+   ]
+  },
+  {
+   "accuracy": [
+    0.914,
+    0.901,
+    0.927
+   ],
+   "macro_f1": [
+    0.906,
+    0.891,
+    0.919
+   ],
+   "found": {
+    "FPH": 0.896,
+    "GBH": 0.968,
+    "LHA": 0.926,
+    "LHP": 0.931,
+    "LHV": 0.927,
+    "RH": 0.904,
+    "SPH": 0.765
+   },
+   "not_sure": 0.122,
+   "accuracy_when_sure": [
+    0.964,
+    0.956,
+    0.972
+   ]
+  }
+ ],
+ "note": "No other open dataset has view labels, so accuracy on another scanner is unknown. In Bangladesh the folder names stand in for a view, which is only a rough check."
+}

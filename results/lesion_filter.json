@@ -1,0 +1,1080 @@
+{
+ "what": "Lesion boxes outside the liver are dropped since 3.6.0. Same lesion model and cut-off as 3.1.0. Values: estimate, 95% interval low, high. Changes are paired by patient",
+ "read_it_with": "Korea and Poland picked the filter; Zenodo and part of Poland and the USA helped train the app's outline, so the second outline is the fairer test. Nobody checked the Polish people for lesions. Zenodo normal images were used to train the lesion model",
+ "images_that_lost_their_only_box": {
+  "HCC": 12,
+  "hemangioma": 6,
+  "usa": 6,
+  "note": "all looked at by an AI assistant, not a doctor: most of the dropped boxes lay on a kidney or gallbladder, a few may be real lesions"
+ },
+ "kidney_model_tried_not_used": {
+  "what": "Separate kidney outline (U-Net R34, FOCUS-7D, 860 images). A box is dropped when at least half of it is on the kidney, on top of the 3.6.0 filter. Outline of the app",
+  "rule_written_first": "HCC, hemangioma and USA may each fall by 1 point at most. Failed twice, so not used and not tuned further on these sets",
+  "flagged": {
+   "3.6.0": {
+    "poland": 0.079,
+    "korea_HCC": 0.86,
+    "korea_hemangioma": 0.776,
+    "usa_images": 0.938,
+    "usa_best_box_covers_crosses": 0.529,
+    "poland_boxes": 18
+   },
+   "round 1, no tumours in training": {
+    "poland": 0.03,
+    "korea_HCC": 0.692,
+    "korea_hemangioma": 0.76,
+    "usa_images": 0.511,
+    "usa_best_box_covers_crosses": 0.243,
+    "poland_boxes": 8
+   },
+   "round 2, Zenodo tumours as not-kidney, probability 0.5": {
+    "poland": 0.03,
+    "korea_HCC": 0.802,
+    "korea_hemangioma": 0.774,
+    "usa_images": 0.716,
+    "usa_best_box_covers_crosses": 0.4,
+    "poland_boxes": 8
+   },
+   "round 2, probability 0.9": {
+    "poland": 0.03,
+    "korea_HCC": 0.808,
+    "korea_hemangioma": 0.774,
+    "usa_images": 0.782,
+    "usa_best_box_covers_crosses": 0.462,
+    "poland_boxes": 8
+   }
+  },
+  "zenodo_real_masses_on_a_kidney_of_635": {
+   "round 1": 19,
+   "round 2, scored on the half not in training": 0
+  }
+ },
+ "outline of the app": {
+  "images": {
+   "poland": 165,
+   "HCC": 620,
+   "Hem": 580,
+   "usa": 468,
+   "healthy": 483,
+   "zenB": 200,
+   "zenM": 435,
+   "zenN": 100
+  },
+  "usa_images_with_crosses": 210,
+  "cutoff": 0.14723865687847137,
+  "no filter": {
+   "poland_flagged": [
+    0.2,
+    0.109,
+    0.297
+   ],
+   "poland_flagged_change": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "korea_HCC_flagged": [
+    0.879,
+    0.842,
+    0.914
+   ],
+   "korea_HCC_flagged_change": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "korea_hemangioma_flagged": [
+    0.786,
+    0.747,
+    0.822
+   ],
+   "korea_hemangioma_flagged_change": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "usa_images_flagged": [
+    0.951,
+    0.926,
+    0.974
+   ],
+   "usa_images_flagged_change": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "china_healthy_flagged": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "china_healthy_flagged_change": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "zenodo_normal_flagged_seen_in_training": [
+    0.35,
+    0.25,
+    0.45
+   ],
+   "zenodo_normal_flagged_seen_in_training_change": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "usa_people_flagged": [
+    0.989,
+    0.968,
+    1.0
+   ],
+   "usa_best_box_covers_crosses": [
+    0.514,
+    0.439,
+    0.598
+   ],
+   "usa_best_box_covers_crosses_change": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "zenodo_real_masses_dropped": [
+    0,
+    635
+   ],
+   "poland_boxes": 43
+  },
+  "dents filled (used)": {
+   "poland_flagged": [
+    0.079,
+    0.036,
+    0.133
+   ],
+   "poland_flagged_change": [
+    -0.121,
+    -0.194,
+    -0.055
+   ],
+   "korea_HCC_flagged": [
+    0.86,
+    0.821,
+    0.898
+   ],
+   "korea_HCC_flagged_change": [
+    -0.019,
+    -0.03,
+    -0.009
+   ],
+   "korea_hemangioma_flagged": [
+    0.776,
+    0.737,
+    0.813
+   ],
+   "korea_hemangioma_flagged_change": [
+    -0.01,
+    -0.019,
+    -0.003
+   ],
+   "usa_images_flagged": [
+    0.938,
+    0.908,
+    0.964
+   ],
+   "usa_images_flagged_change": [
+    -0.013,
+    -0.027,
+    -0.002
+   ],
+   "china_healthy_flagged": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "china_healthy_flagged_change": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "zenodo_normal_flagged_seen_in_training": [
+    0.33,
+    0.24,
+    0.43
+   ],
+   "zenodo_normal_flagged_seen_in_training_change": [
+    -0.02,
+    -0.05,
+    0.0
+   ],
+   "usa_people_flagged": [
+    0.989,
+    0.968,
+    1.0
+   ],
+   "usa_best_box_covers_crosses": [
+    0.529,
+    0.45,
+    0.617
+   ],
+   "usa_best_box_covers_crosses_change": [
+    0.014,
+    0.0,
+    0.031
+   ],
+   "zenodo_real_masses_dropped": [
+    2,
+    635
+   ],
+   "poland_boxes": 18
+  },
+  "outline as drawn": {
+   "poland_flagged": [
+    0.03,
+    0.0,
+    0.079
+   ],
+   "poland_flagged_change": [
+    -0.17,
+    -0.261,
+    -0.091
+   ],
+   "korea_HCC_flagged": [
+    0.837,
+    0.794,
+    0.878
+   ],
+   "korea_HCC_flagged_change": [
+    -0.042,
+    -0.059,
+    -0.026
+   ],
+   "korea_hemangioma_flagged": [
+    0.762,
+    0.72,
+    0.801
+   ],
+   "korea_hemangioma_flagged_change": [
+    -0.024,
+    -0.037,
+    -0.012
+   ],
+   "usa_images_flagged": [
+    0.932,
+    0.902,
+    0.961
+   ],
+   "usa_images_flagged_change": [
+    -0.019,
+    -0.035,
+    -0.006
+   ],
+   "china_healthy_flagged": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "china_healthy_flagged_change": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "zenodo_normal_flagged_seen_in_training": [
+    0.32,
+    0.23,
+    0.41
+   ],
+   "zenodo_normal_flagged_seen_in_training_change": [
+    -0.03,
+    -0.07,
+    0.0
+   ],
+   "usa_people_flagged": [
+    0.989,
+    0.968,
+    1.0
+   ],
+   "usa_best_box_covers_crosses": [
+    0.529,
+    0.45,
+    0.617
+   ],
+   "usa_best_box_covers_crosses_change": [
+    0.014,
+    0.0,
+    0.031
+   ],
+   "zenodo_real_masses_dropped": [
+    3,
+    635
+   ],
+   "poland_boxes": 8
+  },
+  "10% of the box": {
+   "poland_flagged": [
+    0.091,
+    0.036,
+    0.17
+   ],
+   "poland_flagged_change": [
+    -0.109,
+    -0.188,
+    -0.048
+   ],
+   "korea_HCC_flagged": [
+    0.86,
+    0.82,
+    0.897
+   ],
+   "korea_HCC_flagged_change": [
+    -0.019,
+    -0.032,
+    -0.008
+   ],
+   "korea_hemangioma_flagged": [
+    0.774,
+    0.735,
+    0.812
+   ],
+   "korea_hemangioma_flagged_change": [
+    -0.012,
+    -0.021,
+    -0.004
+   ],
+   "usa_images_flagged": [
+    0.94,
+    0.911,
+    0.967
+   ],
+   "usa_images_flagged_change": [
+    -0.011,
+    -0.024,
+    -0.002
+   ],
+   "china_healthy_flagged": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "china_healthy_flagged_change": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "zenodo_normal_flagged_seen_in_training": [
+    0.33,
+    0.24,
+    0.43
+   ],
+   "zenodo_normal_flagged_seen_in_training_change": [
+    -0.02,
+    -0.05,
+    0.0
+   ],
+   "usa_people_flagged": [
+    0.989,
+    0.968,
+    1.0
+   ],
+   "usa_best_box_covers_crosses": [
+    0.529,
+    0.45,
+    0.617
+   ],
+   "usa_best_box_covers_crosses_change": [
+    0.014,
+    0.0,
+    0.031
+   ],
+   "zenodo_real_masses_dropped": [
+    2,
+    635
+   ],
+   "poland_boxes": 20
+  },
+  "widened by 5%": {
+   "poland_flagged": [
+    0.176,
+    0.097,
+    0.267
+   ],
+   "poland_flagged_change": [
+    -0.024,
+    -0.048,
+    -0.006
+   ],
+   "korea_HCC_flagged": [
+    0.863,
+    0.825,
+    0.9
+   ],
+   "korea_HCC_flagged_change": [
+    -0.016,
+    -0.026,
+    -0.007
+   ],
+   "korea_hemangioma_flagged": [
+    0.783,
+    0.744,
+    0.818
+   ],
+   "korea_hemangioma_flagged_change": [
+    -0.003,
+    -0.009,
+    0.0
+   ],
+   "usa_images_flagged": [
+    0.942,
+    0.913,
+    0.968
+   ],
+   "usa_images_flagged_change": [
+    -0.009,
+    -0.021,
+    0.0
+   ],
+   "china_healthy_flagged": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "china_healthy_flagged_change": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "zenodo_normal_flagged_seen_in_training": [
+    0.33,
+    0.24,
+    0.43
+   ],
+   "zenodo_normal_flagged_seen_in_training_change": [
+    -0.02,
+    -0.05,
+    0.0
+   ],
+   "usa_people_flagged": [
+    0.989,
+    0.968,
+    1.0
+   ],
+   "usa_best_box_covers_crosses": [
+    0.519,
+    0.442,
+    0.606
+   ],
+   "usa_best_box_covers_crosses_change": [
+    0.005,
+    0.0,
+    0.016
+   ],
+   "zenodo_real_masses_dropped": [
+    0,
+    635
+   ],
+   "poland_boxes": 37
+  },
+  "dents filled and 10% of the box": {
+   "poland_flagged": [
+    0.055,
+    0.018,
+    0.103
+   ],
+   "poland_flagged_change": [
+    -0.145,
+    -0.224,
+    -0.073
+   ],
+   "korea_HCC_flagged": [
+    0.853,
+    0.813,
+    0.892
+   ],
+   "korea_HCC_flagged_change": [
+    -0.026,
+    -0.04,
+    -0.013
+   ],
+   "korea_hemangioma_flagged": [
+    0.772,
+    0.734,
+    0.81
+   ],
+   "korea_hemangioma_flagged_change": [
+    -0.014,
+    -0.024,
+    -0.005
+   ],
+   "usa_images_flagged": [
+    0.938,
+    0.908,
+    0.964
+   ],
+   "usa_images_flagged_change": [
+    -0.013,
+    -0.027,
+    -0.002
+   ],
+   "china_healthy_flagged": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "china_healthy_flagged_change": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "zenodo_normal_flagged_seen_in_training": [
+    0.33,
+    0.24,
+    0.43
+   ],
+   "zenodo_normal_flagged_seen_in_training_change": [
+    -0.02,
+    -0.05,
+    0.0
+   ],
+   "usa_people_flagged": [
+    0.989,
+    0.968,
+    1.0
+   ],
+   "usa_best_box_covers_crosses": [
+    0.529,
+    0.45,
+    0.617
+   ],
+   "usa_best_box_covers_crosses_change": [
+    0.014,
+    0.0,
+    0.031
+   ],
+   "zenodo_real_masses_dropped": [
+    3,
+    635
+   ],
+   "poland_boxes": 13
+  },
+  "dents filled, cut-off lowered to 80% clear in Poland (not used)": {
+   "cutoff": 0.04475400596857072,
+   "korea_HCC_flagged": 0.924,
+   "korea_hemangioma_flagged": 0.91,
+   "usa_images_flagged": 0.989,
+   "china_healthy_flagged": 0.017,
+   "zenodo_normal_flagged_seen_in_training": 0.78
+  }
+ },
+ "outline that saw only LUS-7Seg": {
+  "images": {
+   "poland": 165,
+   "HCC": 620,
+   "Hem": 580,
+   "usa": 468,
+   "healthy": 483,
+   "zenB": 200,
+   "zenM": 435,
+   "zenN": 100
+  },
+  "usa_images_with_crosses": 210,
+  "cutoff": 0.14723865687847137,
+  "no filter": {
+   "poland_flagged": [
+    0.2,
+    0.109,
+    0.297
+   ],
+   "poland_flagged_change": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "korea_HCC_flagged": [
+    0.879,
+    0.842,
+    0.914
+   ],
+   "korea_HCC_flagged_change": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "korea_hemangioma_flagged": [
+    0.786,
+    0.747,
+    0.822
+   ],
+   "korea_hemangioma_flagged_change": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "usa_images_flagged": [
+    0.951,
+    0.926,
+    0.974
+   ],
+   "usa_images_flagged_change": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "china_healthy_flagged": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "china_healthy_flagged_change": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "zenodo_normal_flagged_seen_in_training": [
+    0.35,
+    0.25,
+    0.45
+   ],
+   "zenodo_normal_flagged_seen_in_training_change": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "usa_people_flagged": [
+    0.989,
+    0.968,
+    1.0
+   ],
+   "usa_best_box_covers_crosses": [
+    0.514,
+    0.439,
+    0.598
+   ],
+   "usa_best_box_covers_crosses_change": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "zenodo_real_masses_dropped": [
+    0,
+    635
+   ],
+   "poland_boxes": 43
+  },
+  "dents filled (used)": {
+   "poland_flagged": [
+    0.079,
+    0.024,
+    0.145
+   ],
+   "poland_flagged_change": [
+    -0.121,
+    -0.2,
+    -0.048
+   ],
+   "korea_HCC_flagged": [
+    0.848,
+    0.81,
+    0.885
+   ],
+   "korea_HCC_flagged_change": [
+    -0.031,
+    -0.043,
+    -0.018
+   ],
+   "korea_hemangioma_flagged": [
+    0.776,
+    0.737,
+    0.813
+   ],
+   "korea_hemangioma_flagged_change": [
+    -0.01,
+    -0.019,
+    -0.003
+   ],
+   "usa_images_flagged": [
+    0.938,
+    0.909,
+    0.964
+   ],
+   "usa_images_flagged_change": [
+    -0.013,
+    -0.026,
+    -0.002
+   ],
+   "china_healthy_flagged": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "china_healthy_flagged_change": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "zenodo_normal_flagged_seen_in_training": [
+    0.33,
+    0.24,
+    0.43
+   ],
+   "zenodo_normal_flagged_seen_in_training_change": [
+    -0.02,
+    -0.05,
+    0.0
+   ],
+   "usa_people_flagged": [
+    0.989,
+    0.968,
+    1.0
+   ],
+   "usa_best_box_covers_crosses": [
+    0.529,
+    0.45,
+    0.617
+   ],
+   "usa_best_box_covers_crosses_change": [
+    0.014,
+    0.0,
+    0.031
+   ],
+   "zenodo_real_masses_dropped": [
+    4,
+    635
+   ],
+   "poland_boxes": 19
+  },
+  "outline as drawn": {
+   "poland_flagged": [
+    0.061,
+    0.012,
+    0.115
+   ],
+   "poland_flagged_change": [
+    -0.139,
+    -0.224,
+    -0.067
+   ],
+   "korea_HCC_flagged": [
+    0.811,
+    0.771,
+    0.851
+   ],
+   "korea_HCC_flagged_change": [
+    -0.068,
+    -0.087,
+    -0.048
+   ],
+   "korea_hemangioma_flagged": [
+    0.748,
+    0.706,
+    0.786
+   ],
+   "korea_hemangioma_flagged_change": [
+    -0.038,
+    -0.056,
+    -0.023
+   ],
+   "usa_images_flagged": [
+    0.917,
+    0.882,
+    0.95
+   ],
+   "usa_images_flagged_change": [
+    -0.034,
+    -0.06,
+    -0.014
+   ],
+   "china_healthy_flagged": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "china_healthy_flagged_change": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "zenodo_normal_flagged_seen_in_training": [
+    0.32,
+    0.23,
+    0.41
+   ],
+   "zenodo_normal_flagged_seen_in_training_change": [
+    -0.03,
+    -0.07,
+    0.0
+   ],
+   "usa_people_flagged": [
+    0.989,
+    0.968,
+    1.0
+   ],
+   "usa_best_box_covers_crosses": [
+    0.543,
+    0.466,
+    0.63
+   ],
+   "usa_best_box_covers_crosses_change": [
+    0.029,
+    0.009,
+    0.05
+   ],
+   "zenodo_real_masses_dropped": [
+    15,
+    635
+   ],
+   "poland_boxes": 16
+  },
+  "10% of the box": {
+   "poland_flagged": [
+    0.109,
+    0.048,
+    0.182
+   ],
+   "poland_flagged_change": [
+    -0.091,
+    -0.164,
+    -0.03
+   ],
+   "korea_HCC_flagged": [
+    0.848,
+    0.81,
+    0.886
+   ],
+   "korea_HCC_flagged_change": [
+    -0.031,
+    -0.045,
+    -0.018
+   ],
+   "korea_hemangioma_flagged": [
+    0.776,
+    0.737,
+    0.813
+   ],
+   "korea_hemangioma_flagged_change": [
+    -0.01,
+    -0.019,
+    -0.003
+   ],
+   "usa_images_flagged": [
+    0.929,
+    0.899,
+    0.959
+   ],
+   "usa_images_flagged_change": [
+    -0.021,
+    -0.039,
+    -0.007
+   ],
+   "china_healthy_flagged": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "china_healthy_flagged_change": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "zenodo_normal_flagged_seen_in_training": [
+    0.32,
+    0.23,
+    0.41
+   ],
+   "zenodo_normal_flagged_seen_in_training_change": [
+    -0.03,
+    -0.07,
+    0.0
+   ],
+   "usa_people_flagged": [
+    0.989,
+    0.968,
+    1.0
+   ],
+   "usa_best_box_covers_crosses": [
+    0.529,
+    0.45,
+    0.617
+   ],
+   "usa_best_box_covers_crosses_change": [
+    0.014,
+    0.0,
+    0.031
+   ],
+   "zenodo_real_masses_dropped": [
+    6,
+    635
+   ],
+   "poland_boxes": 25
+  },
+  "widened by 5%": {
+   "poland_flagged": [
+    0.17,
+    0.085,
+    0.261
+   ],
+   "poland_flagged_change": [
+    -0.03,
+    -0.061,
+    -0.006
+   ],
+   "korea_HCC_flagged": [
+    0.852,
+    0.813,
+    0.89
+   ],
+   "korea_HCC_flagged_change": [
+    -0.027,
+    -0.041,
+    -0.015
+   ],
+   "korea_hemangioma_flagged": [
+    0.783,
+    0.744,
+    0.818
+   ],
+   "korea_hemangioma_flagged_change": [
+    -0.003,
+    -0.009,
+    0.0
+   ],
+   "usa_images_flagged": [
+    0.944,
+    0.916,
+    0.97
+   ],
+   "usa_images_flagged_change": [
+    -0.006,
+    -0.019,
+    0.0
+   ],
+   "china_healthy_flagged": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "china_healthy_flagged_change": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "zenodo_normal_flagged_seen_in_training": [
+    0.33,
+    0.24,
+    0.43
+   ],
+   "zenodo_normal_flagged_seen_in_training_change": [
+    -0.02,
+    -0.05,
+    0.0
+   ],
+   "usa_people_flagged": [
+    0.989,
+    0.968,
+    1.0
+   ],
+   "usa_best_box_covers_crosses": [
+    0.519,
+    0.442,
+    0.606
+   ],
+   "usa_best_box_covers_crosses_change": [
+    0.005,
+    0.0,
+    0.016
+   ],
+   "zenodo_real_masses_dropped": [
+    2,
+    635
+   ],
+   "poland_boxes": 38
+  },
+  "dents filled and 10% of the box": {
+   "poland_flagged": [
+    0.073,
+    0.024,
+    0.133
+   ],
+   "poland_flagged_change": [
+    -0.127,
+    -0.206,
+    -0.055
+   ],
+   "korea_HCC_flagged": [
+    0.835,
+    0.796,
+    0.874
+   ],
+   "korea_HCC_flagged_change": [
+    -0.044,
+    -0.06,
+    -0.028
+   ],
+   "korea_hemangioma_flagged": [
+    0.772,
+    0.734,
+    0.81
+   ],
+   "korea_hemangioma_flagged_change": [
+    -0.014,
+    -0.024,
+    -0.005
+   ],
+   "usa_images_flagged": [
+    0.929,
+    0.899,
+    0.959
+   ],
+   "usa_images_flagged_change": [
+    -0.021,
+    -0.039,
+    -0.007
+   ],
+   "china_healthy_flagged": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "china_healthy_flagged_change": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "zenodo_normal_flagged_seen_in_training": [
+    0.32,
+    0.23,
+    0.41
+   ],
+   "zenodo_normal_flagged_seen_in_training_change": [
+    -0.03,
+    -0.07,
+    0.0
+   ],
+   "usa_people_flagged": [
+    0.989,
+    0.968,
+    1.0
+   ],
+   "usa_best_box_covers_crosses": [
+    0.529,
+    0.45,
+    0.617
+   ],
+   "usa_best_box_covers_crosses_change": [
+    0.014,
+    0.0,
+    0.031
+   ],
+   "zenodo_real_masses_dropped": [
+    8,
+    635
+   ],
+   "poland_boxes": 18
+  },
+  "dents filled, cut-off lowered to 80% clear in Poland (not used)": {
+   "cutoff": 0.05158307403326037,
+   "korea_HCC_flagged": 0.905,
+   "korea_hemangioma_flagged": 0.903,
+   "usa_images_flagged": 0.983,
+   "china_healthy_flagged": 0.014,
+   "zenodo_normal_flagged_seen_in_training": 0.75
+  }
+ }
+}

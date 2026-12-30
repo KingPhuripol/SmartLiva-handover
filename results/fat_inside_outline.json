@@ -1,0 +1,162 @@
+{
+ "what": "Does the fat grade improve when only the outlined liver is read? Same 55 Polish patients, 346 Chinese images, head and folds as fat.py. AUROC is averaged over 10 repeats and 4 frames, so it is a little higher than the one-image figures in fat.json",
+ "whole image (used in 3.3.0)": {
+  "auroc_S1_S2_S3": [
+   0.847,
+   0.862,
+   0.879
+  ],
+  "mean_auroc": 0.863,
+  "exact_grade": 0.49,
+  "within_one_grade": 0.86,
+  "china_auroc": 0.861
+ },
+ "with the 3.4.0 outline": {
+  "whole-image summary, patches averaged over the liver only (used in 3.4.0)": {
+   "auroc_S1_S2_S3": [
+    0.87,
+    0.892,
+    0.868
+   ],
+   "mean_auroc": 0.877,
+   "exact_grade": 0.5,
+   "within_one_grade": 0.85,
+   "china_auroc": 0.872,
+   "mean_auroc_change_95ci": [
+    -0.018,
+    0.047
+   ]
+  },
+  "black outside the liver": {
+   "auroc_S1_S2_S3": [
+    0.895,
+    0.892,
+    0.786
+   ],
+   "mean_auroc": 0.858,
+   "exact_grade": 0.43,
+   "within_one_grade": 0.87,
+   "china_auroc": 0.831,
+   "mean_auroc_change_95ci": [
+    -0.085,
+    0.078
+   ]
+  },
+  "cut to the liver": {
+   "auroc_S1_S2_S3": [
+    0.883,
+    0.909,
+    0.836
+   ],
+   "mean_auroc": 0.876,
+   "exact_grade": 0.47,
+   "within_one_grade": 0.89,
+   "china_auroc": 0.827,
+   "mean_auroc_change_95ci": [
+    -0.072,
+    0.093
+   ]
+  },
+  "liver patches only, no whole-image part": {
+   "auroc_S1_S2_S3": [
+    0.88,
+    0.901,
+    0.866
+   ],
+   "mean_auroc": 0.882,
+   "exact_grade": 0.48,
+   "within_one_grade": 0.86,
+   "china_auroc": 0.868,
+   "mean_auroc_change_95ci": [
+    -0.019,
+    0.061
+   ]
+  },
+  "outline covers this share of the scan, 5th/50th/95th percentile": {
+   "Poland": [
+    0.14,
+    0.34,
+    0.55
+   ],
+   "China": [
+    0.21,
+    0.42,
+    0.68
+   ]
+  }
+ },
+ "with the 3.3.0 outline": {
+  "whole image, patches averaged over the liver only": {
+   "auroc_S1_S2_S3": [
+    0.898,
+    0.889,
+    0.846
+   ],
+   "mean_auroc": 0.878,
+   "exact_grade": 0.42,
+   "within_one_grade": 0.82,
+   "china_auroc": 0.872,
+   "mean_auroc_change_95ci": [
+    -0.036,
+    0.07
+   ]
+  },
+  "black outside the liver": {
+   "auroc_S1_S2_S3": [
+    0.808,
+    0.788,
+    0.715
+   ],
+   "mean_auroc": 0.77,
+   "exact_grade": 0.43,
+   "within_one_grade": 0.8,
+   "china_auroc": 0.814,
+   "mean_auroc_change_95ci": [
+    -0.193,
+    -0.004
+   ]
+  },
+  "cut to the liver": {
+   "auroc_S1_S2_S3": [
+    0.824,
+    0.84,
+    0.803
+   ],
+   "mean_auroc": 0.822,
+   "exact_grade": 0.44,
+   "within_one_grade": 0.8,
+   "china_auroc": 0.804,
+   "mean_auroc_change_95ci": [
+    -0.13,
+    0.039
+   ]
+  },
+  "liver patches only, no whole-image part": {
+   "auroc_S1_S2_S3": [
+    0.896,
+    0.871,
+    0.821
+   ],
+   "mean_auroc": 0.863,
+   "exact_grade": 0.42,
+   "within_one_grade": 0.79,
+   "china_auroc": 0.868,
+   "mean_auroc_change_95ci": [
+    -0.07,
+    0.069
+   ]
+  },
+  "outline covers this share of the scan, 5th/50th/95th percentile": {
+   "Poland": [
+    0.04,
+    0.17,
+    0.47
+   ],
+   "China": [
+    0.21,
+    0.41,
+    0.66
+   ]
+  }
+ }
+}

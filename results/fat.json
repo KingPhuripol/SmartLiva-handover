@@ -1,0 +1,311 @@
+{
+ "status": "experimental",
+ "task": "fat grade S0-S3 from one B-mode image",
+ "output": "score. Grade = number of grade_cuts at or below the score: 0 = S0 (<5% fat), 1 = S1 (5-33%), 2 = S2 (34-66%), 3 = S3 (>66%)",
+ "grade_cuts": [
+  0.0,
+  1.3072,
+  1.9945
+ ],
+ "input": "grey image, keep rows 12-95% and columns 8-92%, resize 256x256 (area), float 0-255. Second input: share of liver in each 16x16 patch, from the outline",
+ "train": "Byra et al. 2018 (Zenodo 1009146, CC BY 4.0): 55 patients, 550 images, biopsy. FOCUS-7D liver (Zenodo 21806452, CC BY 4.0): 346 images, label by readers",
+ "threshold": "cut 1 finds 80% of the cross-validated Polish patients with fat; cuts 2 and 3 match the share of each grade",
+ "backbone": "timm vit_small_patch16_dinov3.lvd1689m (first 6 blocks) and vit_large_patch16_dinov3.lvd1689m (Meta DINOv3 License)",
+ "results": {
+  "Poland, 55 patients, biopsy, cross-validated": {
+   "n": 55,
+   "fat": 38,
+   "auroc": [
+    0.95,
+    0.89,
+    1.0
+   ],
+   "sens": [
+    0.79,
+    0.66,
+    0.91
+   ],
+   "spec": [
+    0.88,
+    0.69,
+    1.0
+   ],
+   "note": "cut-off set on these same patients, so sensitivity is 80% by design and specificity is optimistic. The grade tables below set it without the tested patients"
+  },
+  "China, 346 images, reader label, cross-validated by image": {
+   "n": 346,
+   "fat": 215,
+   "auroc": [
+    0.87,
+    0.83,
+    0.91
+   ],
+   "sens": [
+    0.73,
+    0.68,
+    0.79
+   ],
+   "spec": [
+    0.86,
+    0.8,
+    0.92
+   ]
+  },
+  "Poland grades, mean of 10 frames": {
+   "auroc_S1_or_more": [
+    0.94,
+    0.87,
+    0.99
+   ],
+   "auroc_S2_or_more": [
+    0.93,
+    0.85,
+    0.98
+   ],
+   "auroc_S3_or_more": [
+    0.87,
+    0.74,
+    0.96
+   ],
+   "kappa_quadratic": [
+    0.74,
+    0.58,
+    0.85
+   ],
+   "exact_grade": [
+    0.61,
+    0.51,
+    0.7
+   ],
+   "within_one_grade": [
+    0.94,
+    0.88,
+    0.99
+   ],
+   "confusion_rows_true_S0_S3": [
+    [
+     0.89,
+     0.09,
+     0.01,
+     0.0
+    ],
+    [
+     0.36,
+     0.46,
+     0.08,
+     0.1
+    ],
+    [
+     0.0,
+     0.18,
+     0.38,
+     0.45
+    ],
+    [
+     0.1,
+     0.01,
+     0.29,
+     0.6
+    ]
+   ]
+  },
+  "Poland grades, one frame": {
+   "auroc_S1_or_more": [
+    0.93,
+    0.86,
+    0.98
+   ],
+   "auroc_S2_or_more": [
+    0.91,
+    0.84,
+    0.97
+   ],
+   "auroc_S3_or_more": [
+    0.87,
+    0.75,
+    0.96
+   ],
+   "kappa_quadratic": [
+    0.72,
+    0.57,
+    0.83
+   ],
+   "exact_grade": [
+    0.58,
+    0.49,
+    0.66
+   ],
+   "within_one_grade": [
+    0.93,
+    0.87,
+    0.98
+   ],
+   "confusion_rows_true_S0_S3": [
+    [
+     0.89,
+     0.09,
+     0.02,
+     0.0
+    ],
+    [
+     0.38,
+     0.37,
+     0.13,
+     0.12
+    ],
+    [
+     0.0,
+     0.3,
+     0.28,
+     0.42
+    ],
+    [
+     0.1,
+     0.01,
+     0.2,
+     0.69
+    ]
+   ]
+  },
+  "China, fatty images by grade S0-S3": [
+   0.27,
+   0.4,
+   0.16,
+   0.17
+  ],
+  "China, non-fatty images by grade S0-S3": [
+   0.86,
+   0.11,
+   0.01,
+   0.02
+  ],
+  "Poland: share called fatty by fat %": {
+   "<5": 0.12,
+   "5-33": 0.65,
+   "34-66": 1.0,
+   ">66": 0.9
+  },
+  "Healthy Chinese people called fatty, 400 images per view": {
+   "RH": 0.02,
+   "SPH": 0.03,
+   "LHP": 0.01
+  }
+ },
+ "warning": "FOCUS-7D has no patient numbers, so images of one person may be on both sides of a split. China has no grades: the cuts come from 55 Polish patients on one scanner. The recipe was picked among about 20 on those same patients, so expect a lower exact-grade figure on new patients.",
+ "polish_patients_by_grade": {
+  "S0": 17,
+  "S1": 20,
+  "S2": 8,
+  "S3": 10
+ },
+ "compared_with_the_3_1_0_recipe": {
+  "note": "both recipes cross-validated, cut-off set to find 80% of Polish fatty patients. Healthy: share of LUS-7Seg people called fatty, by view",
+  "3_1_0_recipe_poland_only": {
+   "poland_sens": 0.79,
+   "poland_spec": 0.76,
+   "healthy_called_fatty": {
+    "RH": 0.5,
+    "SPH": 0.43,
+    "LHP": 0.58
+   }
+  },
+  "3_2_0_recipe": {
+   "poland_sens": 0.79,
+   "poland_spec": 0.71,
+   "healthy_called_fatty": {
+    "RH": 0.16,
+    "SPH": 0.17,
+    "LHP": 0.1
+   }
+  }
+ },
+ "compared_with_3_4_0": {
+  "note": "same patients, folds and cut-off rule, one image. The change in exact grade is averaged over all 10 images, paired by patient",
+  "auroc_S1_or_more": {
+   "3_4_0": [
+    0.87,
+    0.77,
+    0.95
+   ],
+   "now": [
+    0.93,
+    0.86,
+    0.98
+   ]
+  },
+  "auroc_S2_or_more": {
+   "3_4_0": [
+    0.85,
+    0.75,
+    0.93
+   ],
+   "now": [
+    0.91,
+    0.84,
+    0.97
+   ]
+  },
+  "auroc_S3_or_more": {
+   "3_4_0": [
+    0.84,
+    0.72,
+    0.93
+   ],
+   "now": [
+    0.87,
+    0.75,
+    0.96
+   ]
+  },
+  "exact_grade": {
+   "3_4_0": [
+    0.5,
+    0.39,
+    0.59
+   ],
+   "now": [
+    0.58,
+    0.49,
+    0.66
+   ]
+  },
+  "within_one_grade": {
+   "3_4_0": [
+    0.85,
+    0.76,
+    0.93
+   ],
+   "now": [
+    0.93,
+    0.87,
+    0.98
+   ]
+  },
+  "exact_grade_change_95ci": [
+   0.02,
+   0.15
+  ],
+  "china_auroc": {
+   "3_4_0": 0.871,
+   "now": 0.866
+  }
+ },
+ "how_the_recipe_was_picked": {
+  "note": "About 20 recipes were compared on the same 55 patients, so the best one looks better than it is",
+  "exact_grade_when_the_recipe_is_picked_inside_the_training_patients": {
+   "mean_of_10_images": [
+    0.53,
+    0.45,
+    0.61
+   ],
+   "last_layer_only_same_test": 0.52
+  },
+  "exact_grade_by_number_of_training_patients": {
+   "16": 0.521,
+   "22": 0.544,
+   "33": 0.575,
+   "44": 0.576
+  },
+  "simulated_reader": "with these 55 biopsies, 85%, 72% and 63% exact grades need a typical error of 5, 10 and 15 fat points; 29 of 55 lie within 5 points of a cut-off"
+ }
+}

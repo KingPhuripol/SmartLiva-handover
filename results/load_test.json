@@ -1,0 +1,66 @@
+{
+ "what": "scripts/load_test.py, 3.12.0. One user = /analyze, then the lesion, fat and fluke readers at the same time. Every user sends a different version of a drawn scan. Two rounds each",
+ "computer": "Mac laptop with 10 cores, no graphics card used, other programs open",
+ "users: median seconds per image, first and second round": {
+  "1": [
+   0.9,
+   0.9
+  ],
+  "2": [
+   1.5,
+   1.4
+  ],
+  "4": [
+   2.9,
+   2.6
+  ],
+  "8": [
+   5.5,
+   5.1
+  ]
+ },
+ "failed requests": 0,
+ "goal": "Project goal: 5 seconds per image with simultaneous users, no crash",
+ "verdict": "no crash; 5 seconds is met with 8 users on 16 server cores. On the laptop it is met for up to 4 users and just missed with 8",
+ "what changed": "The organ check and the liver outline run once per image instead of once per reader, and waiting threads no longer keep the processor busy",
+ "same computer and hour, before the change, same scan for every user": {
+  "1": 1.3,
+  "2": [
+   1.8,
+   2.0
+  ],
+  "4": [
+   3.4,
+   3.7
+  ],
+  "8": [
+   6.5,
+   7.1
+  ]
+ },
+ "3.9.0, busier computer": {
+  "1": 4.0,
+  "2": 7.4,
+  "4": 12.5,
+  "8": 19.5
+ },
+ "note": "Part of the gain over the 3.9.0 numbers is the computer being less busy",
+ "server, 16 cores of an Intel Xeon 6740P, no graphics card, first and second round": {
+  "1": [
+   0.5,
+   0.4
+  ],
+  "2": [
+   0.6,
+   0.5
+  ],
+  "4": [
+   0.9,
+   0.9
+  ],
+  "8": [
+   1.7,
+   1.5
+  ]
+ }
+}
